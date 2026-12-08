@@ -1,0 +1,75 @@
+{
+  "responseContext": { "mainAppWebResponseContext": { "loggedOut": true } },
+  "content": {
+    "engagementPanelSectionListRenderer": {
+      "header": { "engagementPanelTitleHeaderRenderer": { "title": { "runs": [{ "text": "Transcript" }] } } },
+      "content": {
+        "sectionListRenderer": {
+          "contents": [
+            {
+              "itemSectionRenderer": {
+                "contents": [
+                  {
+                    "macroMarkersPanelItemViewModel": {
+                      "item": { "timelineChapterViewModel": { "title": "Chapter 1: How things evolved", "index": 0 } },
+                      "onTap": { "innertubeCommand": { "watchEndpoint": { "videoId": "3wglqgskzjQ", "startTimeSeconds": 0 } } }
+                    }
+                  },
+                  {
+                    "macroMarkersPanelItemViewModel": {
+                      "item": {
+                        "timelineItemViewModel": {
+                          "timestamp": "0:00",
+                          "contentItems": [{ "transcriptSegmentViewModel": { "simpleText": "So, Anthropic has released a list of\nreally interesting updates", "timestamp": "0:00" } }]
+                        }
+                      },
+                      "onTap": { "innertubeCommand": { "watchEndpoint": { "videoId": "3wglqgskzjQ", "startTimeSeconds": 0 } } }
+                    }
+                  },
+                  {
+                    "macroMarkersPanelItemViewModel": {
+                      "item": {
+                        "timelineItemViewModel": {
+                          "timestamp": "0:08",
+                          "contentItems": [{ "transcriptSegmentViewModel": { "simpleText": "for tool calling that not many people talk about", "timestamp": "0:08" } }]
+                        }
+                      },
+                      "onTap": { "innertubeCommand": { "watchEndpoint": { "videoId": "3wglqgskzjQ", "startTimeSeconds": 8 } } }
+                    }
+                  },
+                  {
+                    "macroMarkersPanelItemViewModel": {
+                      "item": { "timelineChapterViewModel": { "title": "Chapter 2: Programmatic tool call", "index": 1 } },
+                      "onTap": { "innertubeCommand": { "watchEndpoint": { "videoId": "3wglqgskzjQ", "startTimeSeconds": 327 } } }
+                    }
+                  },
+                  {
+                    "macroMarkersPanelItemViewModel": {
+                      "item": {
+                        "timelineItemViewModel": {
+                          "timestamp": "5:27",
+                          "contentItems": [{ "transcriptSegmentViewModel": { "simpleText": "Programmatic tool calling lets the model write code", "timestamp": "5:27" } }]
+                        }
+                      },
+                      "onTap": { "innertubeCommand": { "watchEndpoint": { "videoId": "3wglqgskzjQ" } } }
+                    }
+                  },
+                  {
+                    "macroMarkersPanelItemViewModel": {
+                      "item": {
+                        "timelineItemViewModel": {
+                          "timestamp": "5:40",
+                          "contentItems": [{ "transcriptSegmentViewModel": { "simpleText": "   " } }]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
