@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Q&amp;A settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="../icons/icon-48.png" alt="" width="40" height="40" />
+        <div>
+          <h1>Video Q&amp;A for YouTube</h1>
+          <p class="lead">Ask questions about any YouTube video while you watch. The panel appears beside the video.</p>
+        </div>
+      </header>
+
+      <section>
+        <h2>Who answers</h2>
+        <label class="option">
+          <input type="radio" name="provider" value="chatgpt-web" />
+          <span>
+            <strong>ChatGPT web app (free)</strong>
+            <small>Uses chatgpt.com in a small window, with or without a ChatGPT account. No key needed.
+              The first question about a video sends its transcript; follow-ups continue the same chat.</small>
+          </span>
+        </label>
+        <label class="option">
+          <input type="radio" name="provider" value="openai-api" />
+          <span>
+            <strong>OpenAI API (your key)</strong>
+            <small>Faster and does not depend on ChatGPT's page layout. Paid per use by your API account.</small>
+          </span>
+        </label>
+      </section>
+
+      <section data-for="chatgpt-web">
+        <h2>ChatGPT window</h2>
+        <label class="option">
+          <input type="radio" name="chatgptWindow" value="popup" />
+          <span><strong>Small side window</strong><small>Recommended. ChatGPT only streams answers while its page is visible.</small></span>
+        </label>
+        <label class="option">
+          <input type="radio" name="chatgptWindow" value="tab" />
+          <span><strong>Pinned background tab</strong><small>Tidier, but some answers may wait until you look at the tab.</small></span>
+        </label>
+        <p><button type="button" id="open-chatgpt">Open ChatGPT now</button>
+          <span class="muted">to log in, or to clear a verification prompt.</span></p>
+      </section>
+
+      <section data-for="openai-api">
+        <h2>OpenAI API</h2>
+        <label class="field">
+          <span>API key</span>
+          <input type="password" id="openaiApiKey" autocomplete="off" spellcheck="false" placeholder="sk-…" />
+          <small>Stored only in this browser (chrome.storage.local). It is sent only to api.openai.com.</small>
+        </label>
+        <label class="field">
+          <span>Model</span>
+          <input type="text" id="openaiModel" spellcheck="false" />
+        </label>
+      </section>
+
+      <section>
+        <h2>Answers</h2>
+        <label class="field">
+          <span>Maximum answer length (words)</span>
+          <input type="number" id="maxWords" min="30" max="600" step="10" />
+          <small>Short answers come back faster. You can still ask for more detail in a question.</small>
+        </label>
+        <label class="field">
+          <span>Maximum transcript size sent (characters)</span>
+          <input type="number" id="maxTranscriptChars" min="5000" max="400000" step="5000" />
+          <small>Longer transcripts are shortened evenly so the whole video stays covered.</small>
+        </label>
+      </section>
+
+      <p class="saved" id="saved" role="status" aria-live="polite"></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
