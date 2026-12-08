@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Video Q&A for YouTube",
+  "short_name": "Video Q&A",
+  "version": "1.0.0",
+  "description": "Ask questions about the YouTube video you are watching. Answers come from ChatGPT, grounded in the video's transcript, with clickable timestamps.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Show Video Q&A (on a YouTube video) or open its settings",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://chatgpt.com/*",
+    "https://api.openai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["lib/transcript.js", "content/youtube-page.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["lib/markdown.js", "content/youtube-panel.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["lib/dom-to-markdown.js", "content/chatgpt-bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
