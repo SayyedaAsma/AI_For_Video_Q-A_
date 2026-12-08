@@ -1,0 +1,14 @@
+{
+  "name": "youtube-video-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension: ask ChatGPT questions about the YouTube video you are watching, grounded in its transcript.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "check": "node scripts/check.js"
+  }
+}
